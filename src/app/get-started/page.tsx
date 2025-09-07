@@ -1,8 +1,99 @@
+'use client';
+
 import { Button } from '../../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
 import Link from 'next/link';
+import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 
 export default function GetStarted() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    jobTitle: '',
+    phone: '',
+    message: '',
+    aiInterest: false
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState('');
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value, type } = e.target;
+    if (type === 'checkbox') {
+      setFormData({
+        ...formData,
+        [name]: (e.target as HTMLInputElement).checked
+      });
+    } else {
+      setFormData({
+        ...formData,
+        [name]: value
+      });
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitMessage('');
+
+    try {
+      // Initialize EmailJS with your service details
+      emailjs.init(process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY');
+
+      // Send contact notification email to mani@mshglobal.com
+      const contactParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        company: formData.company,
+        job_title: formData.jobTitle,
+        phone: formData.phone,
+        message: formData.message,
+        ai_interest: formData.aiInterest ? 'Yes' : 'No'
+      };
+
+      const contactResult = await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID',
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID',
+        contactParams
+      );
+
+      // Send auto-reply email to the person who submitted the form
+      const autoReplyParams = {
+        name: formData.name,
+        email: formData.email,
+        from_name: 'MSH Global Team',
+        company: formData.company,
+        message: formData.message
+      };
+
+      const autoReplyResult = await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID',
+        process.env.NEXT_PUBLIC_EMAILJS_AUTOREPLY_TEMPLATE_ID || 'template_autoreply',
+        autoReplyParams
+      );
+
+      setSubmitMessage('Thank you! Your message has been sent successfully. We will get back to you soon.');
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        jobTitle: '',
+        phone: '',
+        message: '',
+        aiInterest: false
+      });
+    } catch (error) {
+      console.error('Email send error:', error);
+      const errorMessage = error instanceof Error ? error.message : 'Please try again.';
+      setSubmitMessage(`Sorry, there was an error sending your message: ${errorMessage}`);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50">
       {/* Hero Section */}
@@ -95,7 +186,7 @@ export default function GetStarted() {
                 <CardTitle className="text-center text-2xl">Get In Touch</CardTitle>
               </CardHeader>
               <CardContent>
-                <form className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
@@ -105,6 +196,8 @@ export default function GetStarted() {
                         type="text"
                         id="name"
                         name="name"
+                        value={formData.name}
+                        onChange={handleChange}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300"
                         required
                       />
@@ -117,6 +210,8 @@ export default function GetStarted() {
                         type="email"
                         id="email"
                         name="email"
+                        value={formData.email}
+                        onChange={handleChange}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300"
                         required
                       />
@@ -130,6 +225,8 @@ export default function GetStarted() {
                       type="text"
                       id="company"
                       name="company"
+                      value={formData.company}
+                      onChange={handleChange}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300"
                     />
                   </div>
@@ -140,7 +237,9 @@ export default function GetStarted() {
                     <input
                       type="text"
                       id="job-title"
-                      name="job-title"
+                      name="jobTitle"
+                      value={formData.jobTitle}
+                      onChange={handleChange}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300"
                       placeholder="e.g. CEO, CTO, Project Manager"
                     />
@@ -153,6 +252,8 @@ export default function GetStarted() {
                       type="tel"
                       id="phone"
                       name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300"
                       placeholder="+1 (555) 123-4567"
                     />
@@ -165,6 +266,8 @@ export default function GetStarted() {
                       id="message"
                       name="message"
                       rows={4}
+                      value={formData.message}
+                      onChange={handleChange}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-300"
                       placeholder="Tell us about your project..."
                     ></textarea>
@@ -173,15 +276,22 @@ export default function GetStarted() {
                     <input
                       type="checkbox"
                       id="ai-interest"
-                      name="ai-interest"
+                      name="aiInterest"
+                      checked={formData.aiInterest}
+                      onChange={handleChange}
                       className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                     />
                     <label htmlFor="ai-interest" className="ml-2 block text-sm text-gray-700">
                       I&apos;m interested in AI development
                     </label>
                   </div>
-                  <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3">
-                    Send Message
+                  {submitMessage && (
+                    <div className={`p-3 rounded-md ${submitMessage.includes('error') ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`}>
+                      {submitMessage}
+                    </div>
+                  )}
+                  <Button type="submit" disabled={isSubmitting} className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3">
+                    {isSubmitting ? 'Sending...' : 'Send Message'}
                   </Button>
                 </form>
               </CardContent>

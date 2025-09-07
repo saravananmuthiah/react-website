@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmailJS Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/emailjs.min.js"></script>
+</head>
+<body>
+    <h1>EmailJS Test Page</h1>
+    <form id="testForm">
+        <input type="text" id="name" placeholder="Name" required><br><br>
+        <input type="email" id="email" placeholder="Email" required><br><br>
+        <textarea id="message" placeholder="Message" required></textarea><br><br>
+        <button type="submit">Send Test Email</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        // Initialize EmailJS
+        emailjs.init('kAHeiOtuhEB4QBq-');
+
+        document.getElementById('testForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Sending...';
+
+            try {
+                // Test parameters (without to_email since template might not be configured for it)
+                const templateParams = {
+                    from_name: document.getElementById('name').value,
+                    from_email: document.getElementById('email').value,
+                    message: document.getElementById('message').value
+                    // Note: to_email removed to test if template is configured properly
+                };
+
+                console.log('Sending with params:', templateParams);
+
+                const result = await emailjs.send(
+                    'service_ma5a9va',
+                    'template_6f2u8de',
+                    templateParams
+                );
+
+                console.log('Success:', result);
+                resultDiv.innerHTML = '<p style="color: green;">✅ Email sent successfully!</p>';
+                resultDiv.innerHTML += '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = '<p style="color: red;">❌ Error: ' + (error.text || error.message) + '</p>';
+                resultDiv.innerHTML += '<pre>' + JSON.stringify(error, null, 2) + '</pre>';
+            }
+        });
+    </script>
+</body>
+</html>
