@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "Consulting Services",
+    "description": "Expert consulting to drive your business forward.",
+    "icon": "consulting"
+  },
+  {
+    "id": 2,
+    "title": "Technology Solutions",
+    "description": "Cutting-edge tech solutions tailored to your needs.",
+    "icon": "tech"
+  },
+  {
+    "id": 3,
+    "title": "Project Management",
+    "description": "Efficient project management for successful outcomes.",
+    "icon": "project"
+  }
+]

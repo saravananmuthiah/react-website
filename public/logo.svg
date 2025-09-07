@@ -1,0 +1,18 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="200" height="60" rx="8" fill="#1e40af"/>
+
+  <!-- MSH Text -->
+  <text x="20" y="35" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="white">MSH</text>
+
+  <!-- Global Text -->
+  <text x="70" y="35" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="white">Global</text>
+
+  <!-- AI Icon -->
+  <circle cx="160" cy="25" r="12" fill="#3b82f6"/>
+  <path d="M152 25 L158 25 L158 22 L162 26 L158 30 L158 27 L152 27 Z" fill="white"/>
+  <circle cx="160" cy="25" r="2" fill="white"/>
+
+  <!-- Inc Text -->
+  <text x="70" y="50" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#e5e7eb">INC</text>
+</svg>

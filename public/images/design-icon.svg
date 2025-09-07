@@ -1,0 +1,9 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="8" fill="#ec4899"/>
+  <circle cx="32" cy="32" r="20" fill="white"/>
+  <path d="M24 24 L32 20 L40 24 L40 32 L32 36 L24 32 Z" fill="#ec4899"/>
+  <circle cx="28" cy="26" r="1" fill="white"/>
+  <circle cx="32" cy="28" r="1" fill="white"/>
+  <circle cx="36" cy="26" r="1" fill="white"/>
+  <text x="32" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="white">DESIGN</text>
+</svg>
