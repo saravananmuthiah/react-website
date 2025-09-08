@@ -19,10 +19,7 @@ const Header = () => {
   ];
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
+    <header
       className="sticky top-0 z-50 bg-gradient-to-r from-blue-50 to-indigo-50 shadow-lg backdrop-blur-md bg-white/90 border-b border-gray-200"
     >
       <div className="container mx-auto px-4 py-4 flex justify-between items-center">
@@ -102,7 +99,7 @@ const Header = () => {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 };
 

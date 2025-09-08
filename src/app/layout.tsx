@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "MSH Global Inc - AI Development & IT Staffing Solutions",
   description: "MSH Global Inc is a fast-growing IT staffing and consulting firm specializing in AI development, machine learning, and intelligent automation solutions. Expert IT consulting, web development, software development, and staffing solutions.",
   icons: {
-    icon: "/logo.png",
+    icon: "/favicon.png",
   },
 };
 

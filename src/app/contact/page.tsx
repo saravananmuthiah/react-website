@@ -186,7 +186,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="font-medium">Email</p>
-                    <p className="text-gray-600">contact@mshglobal.com</p>
+                    <p className="text-gray-600">mani@mshglobal.com</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-3">
@@ -198,7 +198,6 @@ export default function Contact() {
                   <div>
                     <p className="font-medium">Phone</p>
                     <p className="text-gray-600">(+1) 732 218 7580</p>
-                    <p className="text-gray-600">(+91) 90802 67314</p>
                   </div>
                 </div>
               </CardContent>

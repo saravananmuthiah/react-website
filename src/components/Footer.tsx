@@ -50,15 +50,11 @@ const Footer = () => {
               </li>
               <li className="flex items-center space-x-2">
                 <i className="fas fa-envelope text-green-400"></i>
-                <span>contact@mshglobal.com</span>
+                <span>mani@mshglobal.com</span>
               </li>
               <li className="flex items-center space-x-2">
                 <i className="fas fa-phone text-yellow-400"></i>
                 <span>(+1) 732 218 7580</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <i className="fas fa-phone text-yellow-400"></i>
-                <span>(+91) 90802 67314</span>
               </li>
             </ul>
           </div>
